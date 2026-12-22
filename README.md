@@ -1,6 +1,6 @@
 # Personal portfolio · Next.js
 
-[**Visit my current portfolio ↗**](https://hoanglh.id.vn/) &nbsp; · &nbsp; [GitHub profile](https://github.com/hoanglh-dev) &nbsp; · &nbsp; [C# code sample](https://github.com/hoanglh-dev/dotnet-clean-arch-api)
+[**Visit my current portfolio ↗**](https://hoanglh.id.vn/) &nbsp; · &nbsp; [GitHub profile](https://github.com/hoanglh-dev)
 
 This repository contains an earlier portfolio built with Next.js, TypeScript and Tailwind CSS. It explores scroll-driven 3D scenes alongside a project gallery, publications and a contact form.
 
