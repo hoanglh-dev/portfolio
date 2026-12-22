@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import TelegramBot from 'node-telegram-bot-api';
 
 export async function POST(request: Request) {
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
@@ -28,8 +27,12 @@ export async function POST(request: Request) {
   }
 
   try {
-    const bot = new TelegramBot(token, { polling: false });
-    await bot.sendMessage(chatId, text);
+    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text }),
+    });
+    if (!response.ok) throw new Error('Telegram rejected the message');
     return NextResponse.json({ message: 'Message sent successfully' });
   } catch {
     // Provider exceptions can contain the bot token in the request URL.
