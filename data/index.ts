@@ -221,6 +221,28 @@ export const companies = [
 
 export const workExperience = [
   {
+    id: 3,
+    title: "Full-Stack Developer",
+    company: "Juvenis Maxime",
+    duration: "Jul 2026 - Present",
+    desc: "Building a career-simulation platform with a Next.js frontend and an ASP.NET Core 9 Clean Architecture API (EF Core + MySQL). Co-built the mission and assessment flow - answer validation, scoring and leaderboards - and integrated Azure Blob Storage uploads and Azure Service Bus background workers.",
+    className: "md:col-span-2",
+    thumbnail: "/exp2.svg",
+    skills: ["ASP.NET Core", "Next.js", "EF Core", "MySQL", "Azure"],
+    link: "https://jsp.juvenismaxime.com/"
+  },
+  {
+    id: 4,
+    title: "Full-Stack Developer · POS4U",
+    company: "VINX Vietnam",
+    duration: "Jul 2025 - Jun 2026",
+    desc: "Maintained the POS4U retail payment system (58 solutions, ~6,400 C# files) for Japanese store deployments. Implemented asynchronous terminal-to-back-office sync with Azure Queue and Blob Storage, kept WCF services and background tasks responsive, and coordinated production fixes with engineering teams in Japan.",
+    className: "md:col-span-2",
+    thumbnail: "/exp4.svg",
+    skills: ["C#", "WCF", "Azure Queue", "Blob Storage", "async/await"],
+    link: "#projects"
+  },
+  {
     id: 1,
     title: "Software Engineering Intern",
     company: "FPT Software",
