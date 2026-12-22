@@ -8,22 +8,9 @@ import Certifications from "@/components/Certifications";
 import Skills from "@/components/Skills";
 import { FloatingNav } from "@/components/ui/floating-navbar";
 import { navItems } from "@/data";
-import dynamic from "next/dynamic";
+import { PhoenixScrollerClient, ResponsiveCloudsClient } from "@/components/ClientVisuals";
 
-// Import PhoenixScroller component dynamically to avoid SSR issues
-const PhoenixScroller = dynamic(() => import("@/components/PhoenixScroller"), {
-  ssr: false,
-  loading: () => null,
-});
 
-// Import ResponsiveClouds component dynamically to avoid SSR issues
-const ResponsiveClouds = dynamic(
-  () => import("@/components/ResponsiveClouds"),
-  {
-    ssr: false,
-    loading: () => null,
-  }
-);
 
 export default function Home() {
   return (
@@ -33,7 +20,7 @@ export default function Home() {
 
       {/* 3D Helicopter Model with 3D Clouds */}
       <div className="fixed inset-0 w-full h-full z-5">
-        <PhoenixScroller />
+        <PhoenixScrollerClient />
       </div>
 
       {/* Content container - Glass effect panels over the clouds */}
@@ -50,7 +37,7 @@ export default function Home() {
             </div>
           </section>
           {/* Responsive clouds for each section */}
-          <ResponsiveClouds section="intro" height={100} />
+          <ResponsiveCloudsClient section="intro" height={100} />
           {/* Main Content Sections - All with enhanced glass-like effect */}
           <div className="w-full">
             {/* Featured Projects Grid */}
@@ -60,7 +47,7 @@ export default function Home() {
               </div>
             </section>
             {/* Responsive clouds for each section */}
-            <ResponsiveClouds section="description" height={100} />
+            <ResponsiveCloudsClient section="description" height={100} />
             {/* Experience Timeline */}
             <section
               id="description"
@@ -70,7 +57,7 @@ export default function Home() {
                 <Experience />
               </div>
             </section>
-            <ResponsiveClouds section="skills" height={100} />
+            <ResponsiveCloudsClient section="skills" height={100} />
 
             {/* Skills Section */}
             <section id="skills" className="section py-16 sm:py-20 relative">

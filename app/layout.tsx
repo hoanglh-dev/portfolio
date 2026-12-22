@@ -2,15 +2,10 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./provider";
-import dynamic from "next/dynamic";
+import { ModelPreloaderClient } from "@/components/ClientVisuals";
 
 const inter = Inter({ subsets: ["latin"] });
 
-// Dynamically import the ModelPreloader with no SSR
-// This prevents the Three.js code from running during server-side rendering
-const ModelPreloader = dynamic(() => import("@/components/ModelPreloader"), {
-  ssr: false,
-});
 
 // Import PhoenixScroller component for zigzag animation on scroll
 // With loading priority to ensure it loads after page is ready
@@ -46,7 +41,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {/* Preload 3D Models */}
-          <ModelPreloader />
+          <ModelPreloaderClient />
 
           {/* Phoenix model with zigzag movement - Moved to page.tsx */}
           {/* <PhoenixScroller /> */}
