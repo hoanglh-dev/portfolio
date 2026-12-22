@@ -241,7 +241,7 @@ const Hero = () => {
             {/* Social Links */}
             <motion.div className="flex gap-3 sm:gap-4 mt-2 sm:mt-0">
               <motion.a
-                href="https://github.com/richieLio"
+                href="https://github.com/hoanglh-dev"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white hover:text-gray-300 transition-colors duration-300 p-1 sm:p-2 rounded-full border border-white/20"

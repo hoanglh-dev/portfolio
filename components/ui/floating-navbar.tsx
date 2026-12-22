@@ -223,7 +223,7 @@ export const FloatingNav = ({
 
                   <div className="flex space-x-4">
                     <a
-                      href="https://github.com/richieLio"
+                      href="https://github.com/hoanglh-dev"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-white hover:text-purple transition-colors"

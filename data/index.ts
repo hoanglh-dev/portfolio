@@ -255,7 +255,7 @@ export const socialMedia = [
   {
     id: 1,
     img: "/git.svg",
-    link: "https://github.com/richieLio"
+    link: "https://github.com/hoanglh-dev"
   },
   {
     id: 2,
