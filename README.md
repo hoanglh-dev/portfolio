@@ -1,42 +1,42 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Personal portfolio · Next.js
 
-## Getting Started
+[**Visit my current portfolio ↗**](https://hoanglh.id.vn/) &nbsp; · &nbsp; [GitHub profile](https://github.com/richieLio) &nbsp; · &nbsp; [C# code sample](https://github.com/richieLio/dotnet-clean-arch-api)
 
-First, run the development server:
+This repository contains an earlier portfolio built with Next.js, TypeScript and Tailwind CSS. It explores scroll-driven 3D scenes alongside a project gallery, publications and a contact form.
 
-```bash
+## Explore the code
+
+| Feature | Implementation |
+| --- | --- |
+| Page composition | [Home page](app/page.tsx) loads browser-only 3D components dynamically. |
+| Three-dimensional scene | [Phoenix model](components/PhoenixModel.tsx) and [scroll controller](components/PhoenixScroller.tsx) connect the scene to the visitor’s position on the page. |
+| Responsive graphics | [Clouds](components/ResponsiveClouds.tsx) adapt the background to the viewport. |
+| Content | [Project and publication data](data/index.ts) is separate from the components that render it. |
+| Contact | [Server route](app/api/contact/route.ts) forwards form submissions to Telegram. |
+
+## Local development
+
+Install Node.js and npm, then run the following from the repository root.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [localhost:3000](http://localhost:3000). To check the TypeScript project and create a production build, use the commands below.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npx tsc --noEmit
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Optional contact form
 
-## Contact form
+The site can be browsed without Telegram. For message delivery, copy [the environment template](.env.example) to `.env.local` and configure both server variables.
 
-Copy `.env.example` to `.env.local`. Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` on the server only. Use a bot you control and start a chat with it before testing delivery. Keep the local file out of version control.
+| Variable | Purpose |
+| --- | --- |
+| `TELEGRAM_BOT_TOKEN` | Authenticates the server with Telegram. |
+| `TELEGRAM_CHAT_ID` | Selects the destination chat. |
 
-For deployment, configure both values in the hosting provider’s secret settings and redeploy the server route. Without both settings the contact endpoint returns HTTP 503. Never put a bot token in a browser URL, frontend code or logs.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Keep these values out of Git, browser code and logs. Restart the development server after changing them. If either variable is missing, the endpoint returns HTTP 503. Deployment requires a host that supports Next.js server routes.
